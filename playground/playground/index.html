@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Void | Pure Focus</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+            --accent-color: #00ffcc;
+            --secondary-color: #444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography-based "Logo" */
+        nav {
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            border: 2px solid var(--text-color);
+            padding: 0.2rem 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero h1 span {
+            color: var(--secondary-color);
+            transition: color 0.5s ease;
+            cursor: default;
+        }
+
+        .hero h1 span:hover {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: #888;
+            margin-bottom: 3rem;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        /* The "Creative" CTA - Pure CSS */
+        .cta-button {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--bg-color);
+            background-color: var(--text-color);
+            border: 2px solid var(--text-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 2.5s ease-out;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--text-color);
+            box-shadow: 0 0 20px var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        /* Features Section - Using Grid and Borders */
+        .features {
+            padding: 10rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            border-left: 1px solid var(--secondary-color);
+            padding-left: 2rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-left-color: var(--accent-color);
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #888;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 5rem 2rem;
+            border-top: 1px solid var(--secondary-color);
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VOID</div>
+        <div style="font-size: 0.8rem; letter-spacing: 2px;">EST. 2026</div>
+    </nav>
+
+    <section class="hero">
+        <h1>STOP <span>NOISE.</span><br>START <span>WRITING.</span></h1>
+        <p>The Void is not an editor. It is a sanctuary. No toolbars, no notifications, no distractions. Just you and the blinking cursor.</p>
+        <a href="#" class="cta-button">Enter the Void</a>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>Zero Interface</h3>
+            <p>We removed everything. No menus, no ribbons, no settings. The interface disappears the moment you start typing.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Deep Focus</h3>
+            <p>Our proprietary "Zen-Mode" blocks all system notifications, forcing your brain into a state of absolute flow.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Pure Text</h3>
+            <p>Markdown support that stays invisible until you export. Focus on the thought, not the formatting.</p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 THE VOID SOFTWARE. LESS IS EVERYTHING.
+    </footer>
+
+    <script>
+        // Simple interaction: Change the "Noise" and "Writing" text on click
+        document.querySelectorAll('.hero h1 span').forEach(span => {
+            span.addEventListener('click', () => {
+                span.style.color = '#00ffcc';
+                setTimeout(() => {
+                    span.style.color = '';
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
